@@ -1,0 +1,46 @@
+@startuml
+
+scale 2.5
+
+participant Platform as EP
+collections ToolFunction as TF
+participant Kroki.io as KK
+
+group sd User Activity
+
+	alt panel action button clicked
+	
+		EP -> EP : runAction(source, sourceButton)
+	
+		EP -> TF : requestToolFunction(request)
+		
+		TF --> EP : response 
+		
+		alt response.output
+			EP -> EP : panel.setOutput(response)
+		
+		else response key contains diagram
+			EP -> EP : panel.showDiagram(diagram)
+			
+		else response.generatedText && outputType=="code" 
+			EP -> EP : panel.setOutput(response)
+			
+		else response.generatedText &&  outputType=="html" 
+			EP -> EP : panel.displayHtml(response)
+			
+		else response.generatedText &&  outputType=="dot" || "puml" 
+			EP -> KK: requestDiagram()
+			KK --> EP: diagram
+			EP -> EP : panel.renderDiagram(diagram)
+			EP -> EP : panel.showDiagram()
+		end
+	|||
+	else panel refresh diagram button clicked 
+		EP -> TF : requestDiagram(text)
+		TF --> EP : diagram
+		EP -> EP : panel.renderDiagram(diagram)
+	end
+
+end
+
+@enduml

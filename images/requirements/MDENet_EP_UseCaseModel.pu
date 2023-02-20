@@ -1,0 +1,44 @@
+@startuml
+
+left to right direction
+:Teacher: as T
+:Provider: as P
+:Learner: as L
+
+:Activities : as RA <<Repository>>
+:Tools : as RT <<Repository>>
+
+T -- (Create Activity)
+(Create Activity) -- RA
+
+P -- (Create Tool Config) 
+(Create Tool Config) -- RT
+
+rectangle EducationPlatform {
+	
+	
+	P -- (Add Tool)
+	(Add Tool) -- RT
+
+	L -- (Complete Activity) 
+	(Complete Activity) -- RA
+	(Complete Activity) -- RT
+
+	L -- (Resume Activity)  
+
+	(Complete Activity) <. (Resume Activity)  : <<include>>
+
+	L -- (Save Activity)
+	L -- (Export Activity)
+
+
+	'L -- (Export Worspace)
+
+	
+	'L -- (Commit Worspace)
+	'L -- (Push Worspace) 
+	
+}
+ 
+@enduml
+

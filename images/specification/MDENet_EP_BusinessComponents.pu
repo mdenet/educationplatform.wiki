@@ -1,0 +1,38 @@
+@startuml
+
+
+
+interface ICompleteActivity
+interface IResumeActivity
+interface ISaveActivity
+interface IExportActivity
+
+interface IToolManagement
+interface IActivityManagement
+interface ITool
+
+component MDENetPlatform
+
+component ToolManager
+component ActivityManager
+
+cloud {
+component ToolService
+}
+
+
+MDENetPlatform -up- ICompleteActivity
+MDENetPlatform -up- IResumeActivity
+MDENetPlatform -up- ISaveActivity
+MDENetPlatform -up- IExportActivity
+
+MDENetPlatform ..> IToolManagement
+MDENetPlatform ..> IActivityManagement
+MDENetPlatform ..> ITool
+
+
+IToolManagement -- ToolManager
+IActivityManagement -- ActivityManager
+ITool -- ToolService
+
+@enduml

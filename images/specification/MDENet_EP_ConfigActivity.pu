@@ -1,0 +1,45 @@
+@startuml
+scale 2.5
+
+hide class circle
+
+ActivityConfig *-- "1..*" Activity : activities
+
+Activity *-- "1..1" PanelLayout : layout 
+Activity *-- "0..*" Action : actions
+Activity *-- "1..*" Panel : panels
+
+
+
+class ActivityConfig {
+	
+}
+
+
+class Activity {
+	id: String
+	title: String
+	tools: Url[]
+}
+
+class Panel {
+	id: String
+	name: String
+	ref: PanelDef
+	file: Path	
+}
+
+class PanelLayout {
+	area: Panel[][]
+}
+
+
+class Action {
+	source: Panel
+	sourceButton: Button
+	parameters: Panel[]
+	output: Panel
+}
+
+@enduml
+

@@ -1,0 +1,24 @@
+@startuml
+
+scale 2.5
+
+participant Platform as EP
+participant ActivitiesServer as AS 
+collections ToolServer as TS 
+collections ToolFunction as TF
+
+alt activities!=null
+	|||
+	ref over  EP, TS : Init
+	
+	ref over  EP, TF : User Activity
+	
+	|||
+
+	
+	else else
+		EP -> EP  : DisplayError()
+
+end
+
+@enduml

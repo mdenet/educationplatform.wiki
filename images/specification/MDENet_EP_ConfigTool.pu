@@ -1,0 +1,68 @@
+@startuml
+scale 2.5
+
+hide class circle
+
+ToolConfig *-- "1..*" ToolFunction : functions
+ToolConfig *-- "1..*" PanelDefinition : panelDefs
+PanelDefinition *-- "0..*" Button : buttons
+
+Button <|-- ActionButton
+Button <|-- HelpButton
+
+'PanelDef <|-- EditorPanel
+'PanelDef <|-- DisplayPanel
+
+class ToolConfig {
+	id: String
+	name: String
+}
+
+class ToolFunction {
+	id: String 
+	name: String
+	parameters: String[]
+	path: Url
+	outputType: String
+}
+
+
+class PanelDefinition {
+	id: String
+	name: String
+    panelclass: Panel.class
+    icon: String
+	panel:class
+	language: String	
+}
+
+
+abstract class Button {
+	id: String
+	icon: String
+	hint: String
+}
+
+class ActionButton {
+	actionFunction: ToolFunction
+}
+
+class HelpButton {
+	url: Url
+}
+
+
+'class EditorPanel {
+'	grammar: String
+        	
+	'models: String[]
+	'metamodels: String[]
+'}
+
+'class DisplayPanel {
+
+'}
+
+
+@enduml
+

@@ -1,0 +1,34 @@
+@startuml
+
+scale 2.5
+
+participant Platform as EP
+participant ActivitiesServer as AS 
+collections ToolServer as TS 
+
+group sd Init
+
+	EP -> AS : fetchActivities()
+	
+	AS --> EP : activities
+	
+	group loop (1..activity.tools.size) 
+		EP -> TS : fetchToolConfig()
+		TS --> EP : toolConfig
+	end
+	
+	EP -> EP : getToolsGrammarImports()
+	
+	group loop (1..toolGrammar)
+		EP->TS : fetchGrammar
+		TS-->EP: grammar
+	end
+	
+	group loop (1..activity.panel.size)
+		EP -> AS : fetchFile()
+		AS --> EP : file
+	end
+	
+end
+
+@enduml
