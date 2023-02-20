@@ -63,7 +63,7 @@ We initially have funding for an RSE until the end of 2023. We, therefore, need 
 
 
 # Provisional Personas 
-This section defines the provisional personas and example scenarios for the three main user groups of the education platform Teachers, Tool Providers, and Learners. 
+This section defines the provisional personas for the three main user groups of the education platform Teachers, Tool Providers, and Learners. Scenarios for the user groups can be found [[here|Scenarios]].
 
 ## Carlos, the Senior lecturer
 **How does Carlos use the platform?** 
