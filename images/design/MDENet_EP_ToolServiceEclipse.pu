@@ -1,0 +1,36 @@
+@startuml
+
+scale 2.5
+
+hide class circle
+
+skinparam package{
+        BorderColor lightgray
+}
+
+
+package "toolfunctions.[toolname]function" as ToolFun { 
+        class "Run[toolname]Function" as RunToolFun {
+               ' +void serviceImpl(request: JsonObject , response: JsonObject )
+        }
+}
+
+
+
+package "[toolname]" as Tool { 
+
+        class "toolfunctions.[toolname]" as ToolClass {
+                void run(...)
+        }
+
+}
+
+
+'ToolFun <.. Tool
+
+RunToolFun <.. ToolClass
+
+
+footer  The full package path has been omitted for clarity. All packages shown are \n prefxed with 'com.mdenetnetwork.ep.'
+
+@enduml

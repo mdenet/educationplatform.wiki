@@ -1,0 +1,32 @@
+@startuml
+
+scale 2.5
+left to right direction
+
+
+skinparam nodesep 5
+
+        circle ITool
+
+
+    
+        component "ToolService" as ToolService {
+       
+  
+               
+                
+                'rectangle ToolFunction  #line.dashed {
+     
+                '}
+                         
+        }
+
+       
+        ITool -- ToolService
+
+        
+        '[MDENetToolFunction] -left- IRequest 
+        '[MDENetToolFunction] -right- IResponse    
+
+
+@enduml
