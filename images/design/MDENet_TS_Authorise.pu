@@ -1,0 +1,33 @@
+@startuml
+
+scale 2.5
+
+participant Platform as EP
+participant TokenServer as TS 
+collections GitHub as GH 
+
+        
+    EP -> TS : POST /login/url
+    activate EP
+    TS -> TS : getWebFlowAuthorizationUrl()
+    TS --> EP : authUrl
+    
+    EP --> GH : redirect to authUrl
+    deactivate EP
+    activate GH
+    GH -> GH : authorise user
+    GH --> EP : redirect to Platform, code state
+    deactivate GH
+    activate EP
+    
+    EP -> TS : POST /login/token
+    
+    
+    
+    TS -> GH : createToken(code, state)
+    GH --> TS : token
+     TS -> TS : getEncryptedCookie(token)
+    TS --> EP : cookie mdenetep-auth
+    deactivate EP
+
+@enduml

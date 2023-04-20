@@ -1,0 +1,22 @@
+@startuml
+
+scale 2.5
+
+participant Platform as EP
+participant TokenServer as TS 
+collections GitHub as GH 
+
+        
+    EP -> TS : GET /github/file?path, mdenetep-auth
+    activate EP
+    TS -> TS : decryptCookie(mdenetep-auth)
+    TS -> GH : request(token, path)
+    GH --> TS : response
+    TS --> EP : response
+    
+    EP -> EP : atob(response.content)
+    'deactivate EP
+    
+    '====
+
+@enduml
