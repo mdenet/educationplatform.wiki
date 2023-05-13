@@ -7,27 +7,40 @@ scale 2.5
 'interface ISaveActivity
 'interface IExportActivity
 
+skinparam rectangle {
+        FontStyle normal
+        FontSize 14
+}
 
-database ToolConfig
+skinparam node {
+        FontStyle normal
+        FontSize 14
+}
+
 
 database ActivityConfig
 
 
 
-node  {
-	interface IToolManagement
+node 127.0.0.1:8080 {
 	interface IActivityManagement
+	interface IToolManagement
 	interface ITool
 
 	component MDENetPlatform
-	component ToolManager
 	component ActivityManager
+	component ToolManager
 }
 
-cloud {
-	component ToolService
-}
 
+
+rectangle 127.0.0.1:807x {
+        database ToolConfig
+
+        cloud {
+	        component ToolService
+        }
+}
 
 'MDENetPlatform -up- ICompleteActivity
 'MDENetPlatform -up- IResumeActivity
@@ -41,10 +54,9 @@ MDENetPlatform ..> ITool
 
 IToolManagement -- ToolManager
 IActivityManagement -- ActivityManager
-ITool  --- "localhost:9000"   ToolService
+ITool  ---   ToolService
 
-
-ActivityManager -- "localhost:8082" ActivityConfig
-ToolManager --  "localhost:8081" ToolConfig
+ActivityManager -- "127.0.0.1:8082" ActivityConfig
+ToolManager --   ToolConfig
 
 @enduml
