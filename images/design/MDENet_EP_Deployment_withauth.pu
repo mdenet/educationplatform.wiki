@@ -7,25 +7,39 @@ scale 2.5
 'interface ISaveActivity
 'interface IExportActivity
 
-
-database ToolConfig
-
 database ActivityConfig
 
-
-
-node  {
-	interface IToolManagement
-	interface IActivityManagement
-	interface ITool
-
-	component MDENetPlatform
-	component ToolManager
-	component ActivityManager
+skinparam rectangle {
+        FontStyle normal
+        FontSize 14
 }
 
-cloud {
-	component ToolService
+skinparam node {
+        FontStyle normal
+        FontSize 14
+}
+
+
+node 127.0.0.1:8080 {
+
+        interface IActivityManagement
+	interface IToolManagement
+	interface ITool
+
+        component ActivityManager      
+	component MDENetPlatform
+	component ToolManager
+	
+}
+
+
+
+rectangle 127.0.0.1:807x {
+        database ToolConfig
+
+        cloud {
+	        component ToolService
+        }
 }
 
 component TokenServer
@@ -35,20 +49,19 @@ component TokenServer
 'MDENetPlatform -up- ISaveActivity
 'MDENetPlatform -up- IExportActivity
 
-MDENetPlatform ..> IToolManagement
 MDENetPlatform ..> IActivityManagement
+MDENetPlatform ..> IToolManagement
 MDENetPlatform ..> ITool
 
-
-IToolManagement -- ToolManager
 IActivityManagement -- ActivityManager
-ITool  --- "localhost:9000"   ToolService
-MDENetPlatform ---- "localhost:10000" TokenServer
+ActivityManager --- "127.0.0.1:8082" ActivityConfig
 ActivityManager -- TokenServer
+MDENetPlatform ---- "127.0.0.1:10000" TokenServer
 
-'TokenServer -- ActivityConfig
+ITool  ---  ToolService
+IToolManagement -- ToolManager
+ToolManager ---  ToolConfig
 
-ActivityManager --- "localhost:8082" ActivityConfig
-ToolManager ---  "localhost:8081" ToolConfig
+
 
 @enduml

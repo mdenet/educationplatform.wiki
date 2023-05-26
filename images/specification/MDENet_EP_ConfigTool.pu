@@ -6,6 +6,7 @@ hide class circle
 ToolConfig *-- "1..*" ToolFunction : functions
 ToolConfig *-- "1..*" PanelDefinition : panelDefs
 PanelDefinition *-- "0..*" Button : buttons
+ToolFunction *-- "0..*" Parameter : parameters
 
 Button <|-- ActionButton
 Button <|-- HelpButton
@@ -21,9 +22,8 @@ class ToolConfig {
 class ToolFunction {
 	id: String 
 	name: String
-	parameters: String[]
 	path: Url
-	outputType: String
+	returnType: String
 }
 
 
@@ -51,6 +51,12 @@ class HelpButton {
 	url: Url
 }
 
+
+class Parameter {
+        name: String
+        type: String
+        instanceOf: Parameter
+}
 
 'class EditorPanel {
 '	grammar: String

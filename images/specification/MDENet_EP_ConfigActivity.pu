@@ -20,6 +20,7 @@ class Activity {
 	id: String
 	title: String
 	tools: Url[]
+	icon: String
 }
 
 class Panel {
@@ -40,6 +41,7 @@ class Action {
 	parameters: Panel[]
 	output: Panel
 }
+
 
 @enduml
 
