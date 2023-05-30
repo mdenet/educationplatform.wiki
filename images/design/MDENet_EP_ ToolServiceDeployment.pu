@@ -1,0 +1,43 @@
+@startuml
+
+scale 2.5
+
+left to right direction
+
+skinparam rectangle {
+        FontStyle normal
+        FontSize 14
+}
+
+skinparam node {
+        FontStyle normal
+        FontSize 14
+}
+
+
+interface ITool
+
+
+
+node <<container>> {
+        
+        node "<<web server>>" as WS {
+        
+                
+        }
+        
+        node "<<google.cloud.functions.invoker>>" as TS { 
+	        component ToolService
+        }
+        
+        artifact ToolStatic
+        
+}
+
+
+ITool   --  WS :  "<<protocol>> \n http" 
+WS  -- "1..*\t\t\t\t\t\t"  TS :  "<<protocol>> \n http" 
+
+WS . ToolStatic : use
+
+@enduml
