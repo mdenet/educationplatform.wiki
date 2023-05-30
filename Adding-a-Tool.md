@@ -186,6 +186,22 @@ Plus any required keys from one of the button concrete classes [ActionButton](#a
 
 ### Icons
 
+Icon image files 16x16 pixels in size as gif, png or svg format should be placed in a directory named icons.
+
+In the icon.css file an entry for each icon image should be added as follows where `NAME` is the icon's filename and `EXT` is the three letter file extenstion e.g. png.
+
+```
+.mif-NAME::before {
+    content: url("./icons/NAME.EXT");
+}
+```
+
 
 
 ### Highlighting Rules
+
+The highlighing.js is a bundled javascript file of all the ace editor higlighting rules for the languages defined by the tool.
+
+Refer to the [ace documentation](https://ace.c9.io/#nav=higlighter) for the highligting rule format.
+
+See the [platformtools](https://github.com/mdenet/platformtools) static.* e.g. static.epsilon for examples of tool higlighting rules.
