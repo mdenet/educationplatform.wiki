@@ -12,23 +12,62 @@ Tool service components provide the  functionality that would typically be provi
  
 <img src="https://github.com/mdenet/educationplatform/wiki/images/specification/MDENet_EP_ToolFunction.png" alt="tool function" width="25%"> 
 
+All JSON must conform to [ECMA-404](https://www.json.org/json-en.html) be UTF-8 encoded and appropriately escaped. Most languages have standard libraries to support this for example javascript JSON.stringify().
+
 Any technology that supports these protocols can be use to implement a tool function for the education platform provided they comply with the following request and response specifications.
 
 ### Request Specification
-| Key              | Value                                      | Multiplicity |
-| ---              | ---                                        | ---          |
-| [*file*]         | Input file string required for the action  |   0..*       |
-| language         | Tool language id                           | 1..1         |
+| Key                          | Value                                        | Multiplicity |
+| ---                          | ---                                          | ---          |
+| [*function parameter name*]  | File contents required for the action        |   0..*       |
+| language                     | Tool language id                             | 1..1         |
 
-#### File
+#### Function Parameter Name
 
-The total number of file attribute(s) and their key names are defined by the tool function. They are the input files as strings that are required to generate the function's output. The values of each file will be the contents of a panel mapped by the playground activity configuration and their names defined by tool configuration file.  
+The total number of *function parameter name* attribute(s) and their key names are defined by the tool function. They are the file contents encoded as UTF-8 strings that are the inputs required to generate the function's output. The values of each file will be the contents of a panel mapped by the playground activity configuration and their names are defined by tool configuration file. 
+
+To improve file type compatibility with tool services, the education platform has in-built support for file type conversion. When an action function has been triggered, the platform compares the input activity panel file types (specified in the activity configuration file) with the types of the tool service function parameters (specified in the [tool configuration](#configuration-file) file). For any input file types that do not match, conversion functions are first invoked to convert the file type to the corresponding type of the action function's input. This means that tool providers can select and fix the most suitable file types for their tool and only conversion functions need be added to support additional file types. 
 
 #### Language
 
 The language attribute is the language identifier of the source panel initiating the tool function. It can  be used by the tool function to to handle multiple languages as single service.
 
 
+### Request Example
+
+The [OCL toolfunction](https://github.com/mdenet/platformtools/tree/main/services/com.mde-network.ep.toolfunctions.eclipseoclfunction) has four attributes `metamodel`, `constraints`, `model`, and `language`. The first three attributes  `metamodel`, `constraints`, and `model` are the contents of the platform panels in emfatic, ocl, and flexmi formats respectively. The fourth language attribute specifies that the constraints should be processed as complete OCL.
+
+```
+{
+	"metamodel":"@\"http://www.eclipse.org/OCL/Import\"(ecore=\"http://www.eclipse.org/
+			emf/2002/Ecore\")\n@namespace(uri=\"http://www.eclipse.org/mdt/ocl/oclinecore/
+			tutorial\", prefix=\"tut\")\npackage tutorial;\n\nclass Library {\n\tattr String[1] 
+			name;\n\n\t@\"http://www.eclipse.org/OCL/Collection\"(nullFree=\"false\")\n\t!ordered 
+			val Book[*]#library books;\n\n\t@\"http://www.eclipse.org/OCL/
+			Collection\"(nullFree=\"false\")\n\t!ordered val Loan[*] loans;\n\n\t@\"http://
+			www.eclipse.org/OCL/Collection\"(nullFree=\"false\")\n\t!ordered val Member[*]#library 
+			members;\n}\n\nclass Book {\n\tattr String[1] name;\n\tattr EBigInteger[1] copies;
+			\n\tref Library#books library;\n}\n\nclass Member {\n\tattr String[1] name;\n\tref 
+			Library#members library;\n}\n\nclass Loan {\n\tref Book[1] book;\n\tref Member[1] 
+			member;\n\tattr EDate date;\n}\n\n",
+
+	"constraints":" import 'http://www.eclipse.org/mdt/ocl/oclinecore/tutorial'\n \n 
+			package tutorial\n \n context Book\n \n inv SufficientCopies : library.loans-
+			>select(book=self)->size() <= copies\n \n \n \n endpackage",
+	
+	"model":"<?xml version=\"1.0\" encoding=\"ASCII\"?>\n<tut:Library xmi:version=\"2.0\" 
+			xmlns:xmi=\"http://www.omg.org/XMI\" xmlns:tut=\"http://www.eclipse.org/mdt/ocl/
+			oclinecore/tutorial\" name=\"lib\">\n  <books name=\"b1\" copies=\"1\"/>\n  <books 
+			name=\"b2\" copies=\"2\"/>\n  <books name=\"b3\" copies=\"3\"/>\n  <loans book=\"//
+			@books.0\" member=\"//@members.2\"/>\n  <loans book=\"//@books.0\" member=\"//
+			@members.2\"/>\n  <loans book=\"//@books.1\" member=\"//@members.1\"/>\n  <loans 
+			book=\"//@books.2\" member=\"//@members.0\"/>\n  <members name=\"m1\"/>\n  <members 
+			name=\"m2\"/>\n <members name=\"m3\"/>\n</tut:Library>\n",
+	
+	"language":"oclcomplete"
+}
+
+```
 
 ### Response Specification
 
@@ -50,6 +89,7 @@ The output file contents generated by the tool function as a string.
 
 #### Error
 Textual log of any errors that occur during execution of the function.
+
 
 
 ## Java Based Implementation
@@ -74,7 +114,7 @@ This package structure separates the dependencies required during a tool's execu
 
 # Configuration File and Resources
 
-The configuration file defines the tool functions and the user interface panels that are available for a platform activity to use. The tool's resource files include highligiting rules for its languages and icons used for its panels.
+The configuration file defines the tool functions and the user interface panels that are available for a platform activity to use. The tool's resource files include highlighting rules for its languages and icons used for its panels.
 
 The platform expects the layout of the static tool files of an activity to be as follows. 
 
@@ -152,7 +192,7 @@ Top-level configuration file object
 | name          |  String            |   1..1       | The text used for the panels title.   |
 | panelclass    |  String            |   1..1       | The type of panel:  ProgramPanel, ConsolePanel, or OutputPanel.  |
 | icon          |  String            |   1..1       | Reference to the name of the icon to use. See [Icons](#icons) for details of where icon files should be located. |
-| language      |  String            |   0..1       | Reference to a set of language highlighting rule. See [Higlighting Rules](#highlighting-rules) for details on language highlighting rules. |
+| language      |  String            |   0..1       | Reference to a set of language highlighting rule. See [Highlighting Rules](#highlighting-rules) for details on language highlighting rules. |
 | buttons       |  [Button](#button) |   0..*       | Array of  button objects.  |
 
 
@@ -188,7 +228,7 @@ Plus any required keys from one of the button concrete classes [ActionButton](#a
 
 Icon image files 16x16 pixels in size as gif, png or svg format should be placed in a directory named icons.
 
-In the icon.css file an entry for each icon image should be added as follows where `NAME` is the icon's filename and `EXT` is the three letter file extenstion e.g. png.
+In the icon.css file an entry for each icon image should be added as follows where `NAME` is the icon's filename and `EXT` is the three letter file extension e.g. png.
 
 ```
 .mif-NAME::before {
@@ -200,8 +240,8 @@ In the icon.css file an entry for each icon image should be added as follows whe
 
 ### Highlighting Rules
 
-The highlighing.js is a bundled javascript file of all the ace editor higlighting rules for the languages defined by the tool.
+The highlighting.js is a bundled javascript file of all the ace editor highlighting rules for the languages defined by the tool.
 
-Refer to the [ace documentation](https://ace.c9.io/#nav=higlighter) for the highligting rule format.
+Refer to the [ace documentation](https://ace.c9.io/#nav=higlighter) for the highlighting rule format.
 
-See the [platformtools](https://github.com/mdenet/platformtools) static.* e.g. static.epsilon for examples of tool higlighting rules.
+See the [platformtools](https://github.com/mdenet/platformtools) static.* e.g. static.epsilon for examples of tool highlighting rules.
