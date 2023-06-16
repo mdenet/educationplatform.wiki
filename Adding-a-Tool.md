@@ -115,7 +115,9 @@ Response with svg diagram:
 ## Java Based Implementation
 Existing examples of tool services can be found in the [platformtools](https://github.com/mdenet/platformtools) repository. The examples are implemented using Java and use the [google cloud functions](https://github.com/GoogleCloudPlatform/functions-framework-java) for the http handling and gcloud deployment.
 
-The following diagram shows the main packages and classes of a tool service each package should have its own maven module. The core package provides an abstract class *MdeNetToolFunction* that needs to be implemented by the tool's *Run[toolname]Function* class. 
+The following diagram shows the main packages and classes of a tool service. Each package should have its own maven module. As a tool provider you are responsible for implementing everything in the **[toolname]function** package. There is a maven archetype for setting up this project structure and quickly getting setup to develop your tool service [here](#maven-archetype).
+
+The core package provides the abstract class *MdeNetToolFunction* that needs to be implemented by your tool's *Run[toolname]Function* class. 
 
 <img src="https://github.com/mdenet/educationplatform/wiki/images/design/MDENet_EP_ToolService.png" alt="tool service packages" width="55%"> 
 
@@ -124,17 +126,55 @@ A  tool function's *Run[toolname]Function* must implement the expected tool func
 
 ### Eclipse Based Tool Support
 
-For tools that have complex dependency requirements that are not available in main maven repositories adding an additional package and corresponding maven module may be necessary. The following class diagram shows structure that uses an additional package for the tool.  
+For tools that have complex dependency requirements and are not available in main maven repositories adding an additional package and corresponding maven module may be necessary. The following class diagram shows the structure with the added tool package.
 
 <img src="https://github.com/mdenet/educationplatform/wiki/images/design/MDENet_EP_ToolServiceEclipse.png" alt="tool service packages eclipse" width="43%"> 
 
-The tool package  *[toolname]* provides a run function that the run package invokes to generate the response. 
+The tool package  **[toolname]** provides a run function that the run package invokes to generate the response. 
 
 This package structure separates the dependencies required during a tool's execution from the tool service http functions and enables the tool specific dependencies to be separately built and bundled together for the tool service. For eclipse this means using the tycho maven  plugin to resolve dependencies from eclipse p2 repositories specified in a *.target file.  
 
+### Maven Archetype
+
+Template **[ToolName]function** and **[ToolName]** packages can be generated  using the MDENet maven archetypes to use as a starting point for your tool service.
+
+1. Checkout the [mdenet/platformtools](https://github.com/mdenet/platformtools) repository.
+
+2. Build the tool services which include the archetypes using the following command from the `./platformtools/services` directory.
+
+```
+mvn -Pall clean install 
+```
+
+3. Generate a tool function package using the following command replacing `TOOL_NAME` with the name of your tool. 
+```
+mvn archetype:generate \
+        -DtoolName=TOOL_NAME \
+        -DarchetypeGroupId=com.mde-network.ep.toolfunctions \
+        -DarchetypeArtifactId=com.mde-network.ep.toolfunctions.archetypes.toolfunction
+```
+
+4. If you are creating a tool service that is Eclipse based or has complex dependency requirements, generate a tool package using the following command.
+```
+mvn archetype:generate \
+        -DtoolName=TOOL_NAME \
+        -DarchetypeGroupId=com.mde-network.ep.toolfunctions \
+        -DarchetypeArtifactId=com.mde-network.ep.toolfunctions.archetypes.tool 
+```
+
+
+5. Implement your tool's run functions.
+ 
+
 # Configuration File and Resources
 
-The configuration file defines the tool functions and the user interface panels that are available for a platform activity to use. The tool's resource files include highlighting rules for its languages and icons used for its panels.
+An important user interface component of the education platform is the Panel. They are comparable to the editor windows of a desktop Integrated Development Environment (IDE) and display content to the user specified by an activity. The following diagram shows the main features of a Panel.
+
+<img src="https://github.com/mdenet/educationplatform/wiki/images/panel-layout.png" alt="panel-layout"  width="55%">
+
+There are three main areas of a panel that are customisable title and icon, buttons, and content. The title and icon identify the panel to the user. The icon is specified by the tool and the title is specified by the activity. The buttons are interaction points that can perform actions on the panel contents or display supplementary information such as documentation. The default set of buttons displayed on a panel are specified by the tool. Finally, panel contents displays files from the activity for editing or displays the results of a completed action. The tool specifies the appearance of the presented panel contents by defining the highlighting rules for its language.  
+
+The configuration file and resources are what define the three panel areas of an education platform tool service. The configuration file defines the tool functions and the panels that are available for a platform activity to use. The tool's resource files include highlighting rules for its languages and icon images used for its panels.
 
 The platform expects the layout of the static tool files of an activity to be as follows. 
 
@@ -185,6 +225,9 @@ Top-level configuration file object
 
 
 ### Function
+The function object describes a tool service's function, including its file type information. The platform uses the function object to validate requests when invoking a tool function and determine if any type conversions are required prior to to its invocation. 
+
+The parameters of a function object should directly correspond to a tool function's [request specification](#request-specification) parameters.
 | Key         | Value                     | Multiplicity |                                          |
 | ---         | ---                       | ---          | ---                                      |
 | id          |  String                   |   1..1       | A unique string used for identification. |
@@ -196,6 +239,7 @@ Top-level configuration file object
 
 
 ### Parameter
+The parameter object describes a tool service's function parameter by its name, type, and metamodel parameter reference. 
 | Key         | Value     | Multiplicity | |
 | ---         | ---       | ---          |  --- |
 | name        |  String   |   1..1       | Name of the parameter. |
@@ -206,6 +250,7 @@ Top-level configuration file object
 
 
 ### PanelDef
+The panel definition object specifies a panel defining each of the customisable areas. There are three classes of panel that determine a panel's primary   behaviour: program, console, or output. Program panels provide an [ace](https://ace.c9.io) editor with syntax highlighting for a file of an activity. Console panels display textual output from a tool that would usually be displayed by a terminal. Output panels display the results of an action function.  
 | Key           | Value              | Multiplicity |     |
 | ---           | ---                | ---          |  --- |
 | id            |  String            |   1..1       | A unique string used for identification.    |
@@ -220,6 +265,7 @@ Top-level configuration file object
 
 
 ### Button
+The button object describes a button to be displayed on the panel. There are two classes action and help. Action buttons when clicked triggers a tool service's backend function with the parameter to panel mapping given by the activity. Help buttons when clicked display a webpage.
 | Key   | Value     | Multiplicity |      |
 | ---   | ---       | ---          | --- | 
 | id    |  String   |   1..1       |  A unique string used for identification.   |
