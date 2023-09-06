@@ -78,7 +78,7 @@ The [OCL toolfunction](https://github.com/mdenet/platformtools/tree/main/service
 | generatedText    |  Output file text                   |   0..1       |
 | error            |  Error log text                     |   0..1       |
 
-
+> Note - The four response options are mutually exclusive.
 
 #### Output
 Textual output from the execution of the tool function, for example, the console output.
