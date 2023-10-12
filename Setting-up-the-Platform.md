@@ -74,7 +74,6 @@ Create a `.env` file in the `/educationplatform-docker/educationplatform/tokense
 For the `TS_ENC_KEY` generate a random 256-bit secret key e.g. using `openssl rand -hex 32`
 
 ```
-TS_PORT=10000
 TS_CLIENT_ID=...
 TS_CLIENT_SECRET=...
 TS_ENC_KEY=...
@@ -94,7 +93,7 @@ On the education platform login page click the 'Sign in with github' button and 
 
 <img src="https://github.com/mdenet/educationplatform/wiki/images/setting-up-the-platform/ep-login.png" alt="education platform login" width="60%"> 
 
-The save button can be used to save changes made to the activity's displayed project files that are re-
+The save button can be used to save changes made to the activity's displayed project files that are restored when an activity is resumed.
 
 # Hosted
 Deploying the platform to provide an instance for learners to is currently experimental and not thoroughly tested. The following steps indicate how this could be achieved if a hosted instance is required. 
@@ -121,3 +120,6 @@ Tool resource files and configuration files could be hosted as a tool/ subdirect
 
 
 > **Note -** If setting up the token server in a location other than the localhost, ensure that SSL is used for connections between the token server and education platform.
+
+
+> **Note -** The port the tokenserver uses to communicate with the platform can be changed by modifying the TS_PORT environment variable defined in  educationplatform-docker/.env and updating the TOKEN_HANDLER_URL in educationplatform-docker/educationplatform/platform/src/playground.js
