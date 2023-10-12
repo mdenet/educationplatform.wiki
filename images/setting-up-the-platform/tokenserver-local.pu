@@ -1,0 +1,28 @@
+@startuml
+
+!define SPRITESURL https://raw.githubusercontent.com/plantuml-stdlib/gilbarbara-plantuml-sprites/v1.1/sprites
+!includeurl SPRITESURL/github.puml
+!includeurl SPRITESURL/github-icon.puml
+
+
+skinparam monochrome true
+
+
+left to right direction
+
+node "127.0.0.1" {
+        
+        rectangle <<browser>> {
+                rectangle "Education\n Platform" as EP
+        }
+        
+        rectangle " Token\nServer" as TS
+}
+
+database "  <$github-icon*0.511>\nGitHub" as GH
+
+
+EP -- TS :"10000"
+TS -- GH 
+
+@enduml
