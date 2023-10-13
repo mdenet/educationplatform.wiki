@@ -122,4 +122,4 @@ Tool resource files and configuration files could be hosted as a tool/ subdirect
 > **Note -** If setting up the token server in a location other than the localhost, ensure that SSL is used for connections between the token server and education platform.
 
 
-> **Note -** The port the tokenserver uses to communicate with the platform can be changed by modifying the TS_PORT environment variable defined in  educationplatform-docker/.env and updating the TOKEN_HANDLER_URL in educationplatform-docker/educationplatform/platform/src/playground.js
+> **Note -** The port the tokenserver uses to communicate with the platform can be changed by modifying the TS_PORT environment variable defined in  educationplatform-docker/.env and updating the TOKEN_HANDLER_URL in educationplatform-docker/educationplatform/platform/src/playground.js that uses the format `ADDRESS:PORT` e.g. for a new port of 1234 this would be `http://127.0.0.1:1234` 
