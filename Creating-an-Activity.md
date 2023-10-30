@@ -8,8 +8,129 @@ To create an activity for the education platform there are three steps to comple
 
 # Resources
 
+Use your preferred tool(s) to create project files or use pre-existing files to use as the activities' resources, for example, use Eclipse to create an Xtext project.
+
+> For some example activities please see the [educationplatform-examples](https://github.com/mdenet/educationplatform-examples) repository.
+
+### Existing Tool Services
+The following list indicates tools that are available to use in platform activities. 
+
+| Tool              |     Source                               | Public Instance |
+| ---               | ---                                      | ---             |
+| Epsilon           |  https://github.com/mdenet/platformtools |       -         | 
+| OCL               | https://github.com/mdenet/platformtools  |       -         |
+| Xtext             |  https://github.com/mdenet/platformtools |       -         |
+
 
 # Activity Configuration
 
+* [activities](#activities)
+  * id
+  * title
+  * tools
+  * [layout](#layout)
+	* area
+  * [actions](#action)
+	* source
+	* sourceButton
+	* [parameters](#parameter)
+    * output
+  * [panels](#panel)
+	* id
+	* name
+	* ref
+	* file
 
+
+### activities
+Top-level configuration file object 
+
+| Key          | Value                   | Multiplicity |                                    |
+| ---          | ---                     | ---          |---                                 |
+| activities   |  [Activity](#activity)  |   1..*       | Array of Activity objects.         |
+
+
+### Activity
+The activity object describes a learning activity, including how it is displayed by the platform. 
+
+| Key          | Value                   | Multiplicity |                                    |
+| ---          | ---                     | ---          |---                                 |
+| id           |  String                 |   1..1       | A unique string used               |
+| title        |  String                 |   1..1       | The text used for display.         |
+| icon         |  String                 |   1..1       | Reference to the name of the icon to use. See Icons for details of where icon files should be located. |
+| tools        |  String                 |   0..*       | Tool configuration file urls of the tools the activity uses. |
+| layout       | [Layout](#layout)       |   1..1       | Layout object.  |
+| actions      | [Action](#action)       |   0..*       | Array of Action objects. |
+| panels       | [Panel](#panel)         |   0..*       | Array of Panel objects. |
+
+
+### Layout
+The layout object specifies how the panels are displayed.
+
+| Key          | Value                   | Multiplicity |                |
+| ---          | ---                     | ---          |---             |
+| area         |  String[]                 | 1..*         | Two-dimensional  array of rows of panel ids that corresponds to the position of the displayed position of the panels. | 
+
+
+
+### Action
+An Action object describes the mapping of panel contents to the input parameters of tool functions when a given button is clicked. Additionally, it specifies the panel where the return of the tool function is displayed.
+
+| Key          | Value                   | Multiplicity |                |
+| ---          | ---                     | ---          |---             |
+| source | String | 1..1 | The panel id of the panel contains the source button.  |
+| sourceButton | String  | 1..1 | The button id of the source button. |
+| parameters | [Parameter](#parameter) | 1..1 | Parameter object | 
+| output | String | 1..1 | Panel id where the tool function return will be displayed.  |
+
+### Parameter
+
+The parameter object declares the mapping of input parameters of a tool function to panel contents or a string.
+
+| Key          | Value                   | Multiplicity |                |
+| ---          | ---                     | ---          |---             |
+| [*function parameter name*] | String | 0..1 | The id of a panel that the contents will be used or a string. |
+
+> There must be a key for every parameter of the source button's action function.
+
+
+
+### Panel
+A panel object describes the contents that should be displayed in a [panel](https://github.com/mdenet/educationplatform/wiki/Adding-a-Tool#configuration-file-and-resources). The types of panels for editing and displaying different files are defined by tools and their configuration. For tools that create editor instances the editor panel that will be created is declared.
+
+| Key          | Value                   | Multiplicity |                |
+| ---          | ---                     | ---          |---             |
+| id | String | 1..1 | 	A unique string used for identification. |
+| name | String | 1..1  | 	The text used for display.  |
+| ref | String | 1..1 | Reference to a panel definition's id from a tool configuration. |
+| file | String  | 1..1 | The relative path to the file that is displayed by the panel.|
+| editorActivity | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of the activity that contains the editor. |
+| editorPanel | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of a panel of editorActivity that is the editor instance. |
+
+
+
+
+ 
 # Making Activities Available
+The activities can be made in two ways self-hosting or using GitHub.
+
+### Self-hosted
+For self-hosting activities the activities and resource files can be hosted using any webserver or webhost service available. The files just need to be accessible via http from the students' browser that is running the education platform. 
+
+### GitHub
+GitHub repositories are supported for loading and saving activities to/from. 
+
+#### Public
+Public GitHub repositories can be used by:
+1. Commit the activity files to a new or existing repository.
+2. Provide the [raw url](https://docs.github.com/en/enterprise-cloud@latest/repositories/working-with-files/using-files/viewing-a-file#viewing-or-copying-the-raw-file-content) of the activity configuration files as the activities url parameter. 
+```
+[PLATFORM_URL]?activities=[ACTIVITY_RAW_URL]
+```
+
+
+#### Private
+Private GitHub repositories can be used by:
+1. [Set up a tokenserver](https://github.com/mdenet/educationplatform/wiki/Setting-up-the-Platform#token-server-setup-for-private-repository-access) 
+2. Follow the steps for [public repositories](#public).
+3. Login when prompted by the platform to access the private activity. 
