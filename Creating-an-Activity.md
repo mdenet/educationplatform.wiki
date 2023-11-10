@@ -98,15 +98,18 @@ The parameter object declares the mapping of input parameters of a tool function
 ### Panel
 A panel object describes the contents that should be displayed in a [panel](https://github.com/mdenet/educationplatform/wiki/Adding-a-Tool#configuration-file-and-resources). The types of panels for editing and displaying different files are defined by tools and their configuration. For tools that create editor instances the editor panel that will be created is declared.
 
-| Key          | Value                   | Multiplicity |                |
-| ---          | ---                     | ---          |---             |
-| id | String | 1..1 | 	A unique string used for identification. |
-| name | String | 1..1  | 	The text used for display.  |
-| ref | String | 1..1 | Reference to a panel definition's id from a tool configuration. |
-| file | String  | 1..1 | The relative path to the file that is displayed by the panel.|
-| editorActivity | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of the activity that contains the editor. |
-| editorPanel | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of a panel of editorActivity that is the editor instance. |
+The default icon and buttons of a panel definition's can be customised by defining the *icon* and *buttons* in the activity panel. Buttons defined by the activity panel take precedence over the panel definition however they can be  included by using the corresponding button ID.
 
+| Key            | Value  | Multiplicity |                |
+| ---            | ---    | ---          |---             |
+| id             | String | 1..1 | A unique string used for identification. |
+| name           | String | 1..1 | The text used for display.  |
+| ref            | String | 1..1 | Reference to a panel definition's id from a tool configuration.   |
+| file           | String | 1..1 | The relative path to the file that is displayed by the panel.|
+| editorActivity | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of the activity that contains the editor. |
+| editorPanel    | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of a panel of editorActivity that is the editor instance. |
+|  icon          | string | 0..1 | Reference to the name of the icon to use instead of the default icon defined by the panel.  |
+|  buttons       | [[Button\|Adding-a-Tool#button ]] \| String | 0..*  | Buttons to use instead of the default buttons defined by the panel. Can be a Button object or an ID of a button from the panel given by ref.  |
 
 
 
