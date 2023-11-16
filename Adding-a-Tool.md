@@ -188,7 +188,7 @@ The platform expects the layout of the static tool files of an activity to be as
 
 ## Configuration File
 
-
+Note that a [VSCode extension](https://github.com/mdenet/educationplatform-vscode) is now available to support creation of the configuration file.
 
 * [tool](#tool)
   * id
