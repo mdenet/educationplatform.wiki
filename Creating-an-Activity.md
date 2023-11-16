@@ -4,7 +4,7 @@ To create an activity for the education platform there are three steps to comple
 2. Create the activity configuration file.
 3. Make activity files available.
 
-
+Note that a [VSCode extension](https://github.com/mdenet/educationplatform-vscode) is now available to support creation of the configuration file.
 
 # Resources
 
