@@ -74,7 +74,7 @@ The layout object specifies how the panels are displayed.
 
 
 ### Action
-An Action object describes the mapping of panel contents to the input parameters of tool functions when a given button is clicked. Additionally, it specifies the panel where the return of the tool function is displayed.
+An Action object describes the mapping of panel contents to the input parameters of tool functions when a given button is clicked. Additionally, it specifies the panel where the return of the tool function is displayed. If a tool provides console output in addition to another output type, it can be displayed in the panel with the id given by *outputConsole*. 
 
 | Key          | Value                   | Multiplicity |                |
 | ---          | ---                     | ---          |---             |
@@ -82,6 +82,8 @@ An Action object describes the mapping of panel contents to the input parameters
 | sourceButton | String  | 1..1 | The button id of the source button. |
 | parameters | [Parameter](#parameter) | 1..1 | Parameter object | 
 | output | String | 1..1 | Panel id where the tool function return will be displayed.  |
+| outputConsole | String | 0..1 | Panel id where the tool function console output will be displayed.  |
+
 
 ### Parameter
 
