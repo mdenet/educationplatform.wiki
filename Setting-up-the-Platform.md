@@ -81,7 +81,7 @@ TS_ENC_KEY=...
 
 > Do not make this file available to anyone or store it under version control.
 
-After creating the env file, restart the education platform by stopping by restarting the docker service. 
+After creating the env file, restart the education platform by stopping the current docker run (press `Ctrl-C` in the corresponding terminal) and then restarting it, making sure the token-server image is rebuilt (`docker compose up --build`). 
 
 ### Check Private Repository Access 
 
