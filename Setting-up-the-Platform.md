@@ -87,7 +87,7 @@ After creating the env file, restart the education platform by stopping the curr
 
 Load the activity by opening the activity via its url: <br>ht<span>tp://</span>127.0.0.1:8080/?activities=**[activity-configuration-file-url]**&privaterepo=true
 
-> The url of an activity configuration can be found by browsing to the activity config file and viewing it in the repositories GitHub web interface and clicking the 'raw' [button](https://docs.github.com/en/enterprise-cloud@latest/repositories/working-with-files/using-files/viewing-a-file). Copy the url without the token parameter.
+> The url of an activity configuration can be found by browsing to the activity config file and viewing it in the repositories GitHub web interface and clicking the 'raw' [button](https://docs.github.com/en/enterprise-cloud@latest/repositories/working-with-files/using-files/viewing-a-file). Copy the url without the token parameter. ***Note*** you must click the button, not just copy the URL of the button.
 
 On the education platform login page click the 'Sign in with github' button and the activity will be loaded and displayed from the private repository. 
 
