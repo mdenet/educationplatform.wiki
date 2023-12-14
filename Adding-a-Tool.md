@@ -278,7 +278,7 @@ The parameter object describes a tool service's function parameter by its name, 
 
 
 ### PanelDef
-The panel definition object specifies a panel defining each of the customisable areas. There are three classes of panel that determine a panel's primary   behaviour: program, console, or output. 
+The panel definition object specifies a panel defining each of the customisable areas. There are four classes of panel that determine a panel's primary   behaviour: program, console, output, or composite. 
 
 **Program panels** provide an [ace](https://ace.c9.io) editor with syntax highlighting for a file of an activity. 
 
@@ -286,12 +286,14 @@ The panel definition object specifies a panel defining each of the customisable 
 
 **Output panels** display the results of an action function. The output panel can display multiple outputs when the `language` value is set to `multi` and the tool contains `generatedFiles` see the [response spec](#response-specification) for details.
 
+**Composite panels** enable the hierarchical structuring of panels. They contain child panels which can include other composite panels. Child panels' visibility  can be toggled using [ToggleButton](#togglebutton)s with the visible panels filling the available space.
+
 
 | Key           | Value              | Multiplicity |     |
 | ---           | ---                | ---          |  --- |
 | id            |  String            |   1..1       | A unique string used for identification.    |
 | name          |  String            |   1..1       | The text used for the panels title.   |
-| panelclass    |  String            |   1..1       | The type of panel:  ProgramPanel, ConsolePanel, or OutputPanel.  |
+| panelclass    |  String            |   1..1       | The type of panel:  ProgramPanel, ConsolePanel, OutputPanel, or CompositePanel.  |
 | icon          |  String            |   1..1       | Reference to the name of the icon to use. See [Icons](#icons) for details of where icon files should be located. |
 | language      |  String            |   0..1       | Reference to a set of language highlighting rule. See [Highlighting Rules](#highlighting-rules) for details on language highlighting rules. |
 | buttons       |  [Button](#button) |   0..*       | Array of  button objects.  |
@@ -322,7 +324,15 @@ Plus any required keys from one of the button concrete classes [ActionButton](#a
 #### HelpButton
 | Key            | Value    | Multiplicity |  | 
 | ---            | ---      | ---          | --- |
-| url            |  String  |   1..1       |  The web address to display,    |
+| url            |  String  |   1..1       |  The web address to display.    |
+
+
+#### ToggleButton
+| Key            | Value    | Multiplicity |  | 
+| ---            | ---      | ---          | --- |
+| internal            |  String  |   1..1       |  The internal action to perform: toggle.    |
+| targetPanel            |  String  |   1..1       |   Reference to the id of a panel.   |
+
 
 ## Resources
 

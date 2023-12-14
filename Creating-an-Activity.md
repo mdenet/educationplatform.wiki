@@ -21,6 +21,15 @@ The following list indicates tools that are available to use in platform activit
 | OCL               | https://github.com/mdenet/platformtools  |       -         |
 | Xtext             |  https://github.com/mdenet/platformtools |       -         |
 
+### Common Utilities
+The education platform provides three built-in common utility panel definitions that can be referenced in activities' [panel declarations](#panel).
+| ID              |     description               | 
+| ---             | ---                           |
+| console         | Displays textual responses from tool functions e.g. logs. |
+| output          | Displays file contents which can be textual or diagrammatic.|
+| composite       | Structural container of panels enables child panels to be selectively hidden. |
+
+> Note - for further details on panel classes see [[tool panel definitions|Adding-a-Tool#paneldef]]  
 
 # Activity Configuration
 
@@ -74,7 +83,7 @@ The layout object specifies how the panels are displayed.
 
 
 ### Action
-An Action object describes the mapping of panel contents to the input parameters of tool functions when a given button is clicked. Additionally, it specifies the panel where the return of the tool function is displayed. If a tool provides console output in addition to another output type, it can be displayed in the panel with the id given by *outputConsole*. 
+An Action object describes the mapping of panel contents to the input parameters of tool functions when a given button is clicked. Additionally, it specifies the panel where the return of the tool function is displayed. If a tool provides console output in addition to another output type, it can be displayed in the panel with the id given by *outputConsole*.
 
 | Key          | Value                   | Multiplicity |                |
 | ---          | ---                     | ---          |---             |
@@ -112,8 +121,7 @@ The default icon and buttons of a panel definition's can be customised by defini
 | editorPanel    | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of a panel of editorActivity that is the editor instance. |
 |  icon          | string | 0..1 | Reference to the name of the icon to use instead of the default icon defined by the panel.  |
 |  buttons       | [[Button\|Adding-a-Tool#button ]] \| String | 0..*  | Buttons to use instead of the default buttons defined by the panel. Can be a Button object or an ID of a button from the panel given by ref.  |
-
-
+| childPanels | [Panel](#panel) | 1..* | For composite panels, the child panel objects that it contains. |
 
  
 # Making Activities Available
