@@ -319,7 +319,7 @@ Plus any required keys from one of the button concrete classes [ActionButton](#a
 
 | Key             | Value     | Multiplicity |      |
 | ---             | ---       | ---          | --- |
-| actionFunction  |  String   |   1..1       |  Reference to a function id from the functions defined in [tool](#tool).functions.   |
+| actionfunction  |  String   |   1..1       |  Reference to a function id from the functions defined in [tool](#tool).functions.   |
 
 #### HelpButton
 | Key            | Value    | Multiplicity |  | 
