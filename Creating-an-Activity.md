@@ -115,13 +115,13 @@ The default icon and buttons of a panel definition's can be customised by defini
 | ---            | ---    | ---          |---             |
 | id             | String | 1..1 | A unique string used for identification. |
 | name           | String | 1..1 | The text used for display.  |
-| ref            | String | 1..1 | Reference to a panel definition's id from a tool configuration.   |
+| ref            | String | 1..1 | Reference to a panel definition's id from a tool configuration. Use `composite` to instantiate a blank `CompositePanel` so you can add your own sub-panels.  |
 | file           | String | 1..1 | The relative path to the file that is displayed by the panel. This can also be a full URL, including to files outside of the repository that this activity lives in. |
 | editorActivity | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of the activity that contains the editor. |
 | editorPanel    | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of a panel of editorActivity that is the editor instance. |
 |  icon          | string | 0..1 | Reference to the name of the icon to use instead of the default icon defined by the panel.  |
-|  buttons       | [[Button\|Adding-a-Tool#button ]] \| String | 0..*  | Buttons to use instead of the default buttons defined by the panel. Can be a Button object or an ID of a button from the panel given by ref.  |
-| childPanels | [Panel](#panel) | 1..* | For composite panels, the child panel objects that it contains. |
+|  buttons       | [[Button\|Adding-a-Tool#button ]] \| String | 0..*  | Buttons to use instead of the default buttons defined by the panel. Can be a Button object or an ID of a button from the panel given by ref.  For composite panels (where `ref` is set to `composite`), this can include toggle buttons to show and hide different sub-panels. |
+| childPanels | [Panel](#panel) | 1..* | For composite panels (where `ref` is set to `composite`), the child panel objects that it contains. |
 
  
 # Making Activities Available
