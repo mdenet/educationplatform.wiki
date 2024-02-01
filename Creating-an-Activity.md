@@ -120,7 +120,7 @@ The default icon and buttons of a panel definition's can be customised by defini
 | editorActivity | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of the activity that contains the editor. |
 | editorPanel    | String | 0..1 | For tools that create editor instances e.g. language workbenches, reference to the id of a panel of editorActivity that is the editor instance. |
 |  icon          | string | 0..1 | Reference to the name of the icon to use instead of the default icon defined by the panel.  |
-|  buttons       | [[Button\|Adding-a-Tool#button ]] \| String | 0..*  | Buttons to use instead of the default buttons defined by the panel. Can be a Button object or an ID of a button from the panel given by ref.  For composite panels (where `ref` is set to `composite`), this can include toggle buttons to show and hide different sub-panels. |
+|  buttons       | [[Button\|Adding-a-Tool#button ]] \| Object | 0..*  | Buttons to use instead of the default buttons defined by the panel. Can be a Button object or an Object with a ref attribute whose value is the id of a button from the panel's definition.  For composite panels (where `ref` is set to `composite`), this can include toggle buttons to show and hide different sub-panels. |
 | childPanels | [Panel](#panel) | 1..* | For composite panels (where `ref` is set to `composite`), the child panel objects that it contains. |
 
  
