@@ -17,9 +17,9 @@ The following list indicates tools that are available to use in platform activit
 
 | Tool              |     Source                               | Public Instance |
 | ---               | ---                                      | ---             |
-| Epsilon           |  https://github.com/mdenet/platformtools |       -         | 
-| OCL               | https://github.com/mdenet/platformtools  |       -         |
-| Xtext             |  https://github.com/mdenet/platformtools |       -         |
+| Epsilon           |  https://github.com/mdenet/platformtools |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/epsilon/tools    | 
+| OCL               | https://github.com/mdenet/platformtools  |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/ocl/ocl_tool.yml |
+| Xtext             |  https://github.com/mdenet/platformtools |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/xtext/xtext_tool.json  |
 
 ### Common Utilities
 The education platform provides three built-in common utility panel definitions that can be referenced in activities' [panel declarations](#panel).
