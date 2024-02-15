@@ -10,7 +10,7 @@ Note that a [VSCode extension](https://github.com/mdenet/educationplatform-vscod
 
 Use your preferred tool(s) to create project files or use pre-existing files to use as the activities' resources, for example, use Eclipse to create an Xtext project.
 
-> For some example activities please see the [educationplatform-examples](https://github.com/mdenet/educationplatform-examples) repository.
+> For some example activities please see the [educationplatform-examples](https://github.com/mdenet/educationplatform-examples) repository. To try them out visit the [MDENet Education Platform public instance](https://mdenet-ep.sites.er.kcl.ac.uk).
 
 ### Existing Tool Services
 The following list indicates tools that are available to use in platform activities. 
