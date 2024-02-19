@@ -15,9 +15,12 @@ Use your preferred tool(s) to create project files or use pre-existing files to 
 ### Existing Tool Services
 The following list indicates tools that are available to use in platform activities. 
 
-| Tool              |     Source                               | Public Instance |
+| Tool              |     Source                               | Public Instance Config URL |
 | ---               | ---                                      | ---             |
-| Epsilon           |  https://github.com/mdenet/platformtools |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/epsilon/tools    | 
+| Conversion        | https://github.com/mdenet/platformtools  | https://mdenet-ep.sites.er.kcl.ac.uk/tools/conversion/conversion_tool.json |  
+| EMF               | https://github.com/mdenet/platformtools  | https://mdenet-ep.sites.er.kcl.ac.uk/tools/emf/emf_tool.json |
+| Emfatic           |  https://github.com/mdenet/platformtools | https://mdenet-ep.sites.er.kcl.ac.uk/tools/emfatic/emfatic_tool.json |
+| Epsilon           |  https://github.com/epsilonlabs/playground-micronaut |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/epsilon/tools    | 
 | OCL               | https://github.com/mdenet/platformtools  |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/ocl/ocl_tool.yml |
 | Xtext             |  https://github.com/mdenet/platformtools |  https://mdenet-ep.sites.er.kcl.ac.uk/tools/xtext/xtext_tool.json  |
 
